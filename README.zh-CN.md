@@ -1,6 +1,8 @@
 # Pausecut · 播客停顿剪辑
 
-[在线体验](https://anlan666.github.io/pausecut-edl/) · [English](README.md) · [剪辑表示例](examples/keep.csv)
+[在线体验](https://anlan666.github.io/pausecut-edl/?lang=zh) · [English](README.md) · [剪辑表示例](examples/keep.csv)
+
+页面右上角可切换中英文。文中的英文按钮名对应英文界面。
 
 拖入访谈或口播音频，查看珊瑚色标记的静音区间。用 **Listen** 连同前后各 450 毫秒试听，取消勾选即可保留某次停顿。对比原音与剪辑结果后，导出 WAV、CSV、Audacity 标签或 FFmpeg 音频滤镜图。示例是合成噪声，试听前请调低音量。
 
@@ -20,3 +22,14 @@ node --test
 ```
 
 示例从 12 秒缩短到 8.065 秒。WAV 带最多 4 毫秒的切口淡入淡出，FFmpeg 与 CSV 使用直接剪切。滤镜图只处理第一条音轨，要求时间从零开始，最多支持 1000 段保留片段。完整命令见[英文版](README.md)。
+
+<!-- portable -->
+
+## 打包为单个网页
+
+在仓库根目录用 Node.js 20 或更新版本运行下面的命令。生成的 `pausecut-edl.html` 自带脚本、样式、图标和 MIT 许可证。可以复制到另一台机器离线使用，外部文档链接仍需要联网。
+
+```sh
+node scripts/standalone.js > pausecut-edl.html
+node --test
+```

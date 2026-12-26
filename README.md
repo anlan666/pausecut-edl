@@ -42,3 +42,16 @@ The [filter graph](https://ffmpeg.org/ffmpeg-filters.html) uses the first audio 
 **Limits.** Audio is decoded in memory. The web editor accepts files up to 120 MiB, caps decoded audio at 65 million channel samples and may resample to the browser audio context rate. Large compressed files can exhaust memory before this check. Start with a short clip. Video tracks are not edited.
 
 Use the [test suite](test) and synthetic arrays for detection changes. Avoid sharing private recordings.
+
+<!-- portable -->
+
+## Carry a single HTML file
+
+Open the demo in [English](https://anlan666.github.io/pausecut-edl/?lang=en) or [简体中文](https://anlan666.github.io/pausecut-edl/?lang=zh). Switch languages from the header. With Node.js 20+ you can also turn a reviewed checkout into one self-contained file. Keep it on a USB drive or use it on a machine without internet access.
+
+```sh
+node scripts/standalone.js > pausecut-edl.html
+node --test
+```
+
+Open `pausecut-edl.html` in a modern desktop browser. Each script, the stylesheet, the icon and the MIT license are included. The builder reads the checked-in files only. It has no access to a browser session. Documentation links still need a network connection.

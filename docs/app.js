@@ -5,10 +5,10 @@ const esc = (value) =>
     /[&<>"']/g,
     (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c],
   )
-const metric = (title, value) => `<div><small>${esc(title)}</small><b>${esc(value)}</b></div>`
+const metric = (title, value) => `<div><small>${esc(say(title))}</small><b>${esc(value)}</b></div>`
 function notice(message = '', bad = false) {
   const banner = $('#notice')
-  banner.textContent = message
+  banner.textContent = say(message)
   banner.classList.toggle('bad', bad)
 }
 function save(name, data, mime = 'application/json') {
@@ -100,6 +100,9 @@ function update() {
     audio.rate,
     cuts.filter((_, i) => !restored.has(i)),
   )
+  drawPlan()
+}
+function drawPlan() {
   $('#metrics').innerHTML = [
     ['Original', seconds(plan.length)],
     ['Edited', seconds(plan.frames)],
@@ -114,12 +117,13 @@ function update() {
       .slice(0, limit)
       .map(
         ([a, b], i) =>
-          `<div class="bar"><label><input type="checkbox" data-i="${i}" ${restored.has(i) ? '' : 'checked'}>${seconds(a)} – ${seconds(b)}</label><button data-play="${i}">Listen</button></div>`,
+          `<div class="bar"><label><input type="checkbox" data-i="${i}" ${restored.has(i) ? '' : 'checked'}>${seconds(a)} – ${seconds(b)}</label><button data-play="${i}">${say('Listen')}</button></div>`,
       )
-      .join('') || '<small>No pauses detected. Adjust the threshold or minimum length.</small>'
+      .join('') ||
+    `<small>${say('No pauses detected. Adjust the threshold or minimum length.')}</small>`
   $('#more').hidden = cuts.length <= limit
   $('#all').disabled = !cuts.length
-  $('#all').textContent = plan.cuts.length ? 'Restore all' : 'Cut all'
+  $('#all').textContent = plan.cuts.length ? say('Restore all') : say('Cut all')
   for (const id of ['#wav', '#ffmpeg', '#preview']) $(id).disabled = !plan.frames
   if (!plan.frames)
     notice('All audio would be removed. Restore a pause or lower the threshold.', true)
@@ -228,6 +232,8 @@ pick('#open', 'audio/*', load)
 drop('main', load)
 $('#demo').onclick = () => {
   revision++
-  use(Pausecut.sample(), 'Synthetic noise bursts · 12 s')
+  use(Pausecut.sample(), say('Synthetic noise bursts · 12 s'))
 }
 $('#demo').click()
+
+LocaleUI.onChange(drawPlan)
