@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta
+      http-equiv="Content-Security-Policy"
+      content="default-src 'none'; img-src 'self' blob: data:; media-src blob:; style-src 'self' 'unsafe-inline'; script-src 'self'; connect-src 'none'; base-uri 'none'; form-action 'none'"
+    />
+    <meta name="referrer" content="no-referrer" />
+    <title>Pausecut · Edit the pauses</title>
+    <meta
+      name="description"
+      content="Find quiet stretches in speech, audition the cuts and export a WAV, edit list or FFmpeg filter graph. Local audio, adjustable thresholds."
+    />
+    <link rel="icon" href="icon.svg" type="image/svg+xml" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <header>
+      <div class="row">
+        <svg viewBox="0 0 32 32" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+          <rect width="32" height="32" rx="7" fill="#ffce4a" />
+          <path d="M5 12h3v8H5zM11 5h3v22h-3zM18 8h3v16h-3zM24 12h3v8h-3z" fill="#101617" /></svg
+        ><strong>Pausecut</strong>
+      </div>
+      <nav class="row">
+        <span class="muted">Local processing · No uploads</span>
+        <a
+          class="btn"
+          href="https://github.com/anlan666/pausecut-edl/blob/main/README.zh-CN.md"
+          target="_blank"
+          rel="noopener"
+          >中文指南</a
+        >
+        <a
+          class="btn"
+          href="https://github.com/anlan666/pausecut-edl"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        >
+      </nav>
+    </header>
+    <main>
+      <noscript>Enable JavaScript to process files in this tab.</noscript>
+      <div class="bar intro">
+        <div>
+          <h1>How much silence can you cut?</h1>
+          <p>
+            Find quiet passages, bring back intentional pauses and listen before exporting. Work
+            with local mono or stereo audio.
+          </p>
+        </div>
+        <div class="row">
+          <button id="demo">Demo</button><button class="primary" id="open">Open audio</button>
+        </div>
+      </div>
+      <p id="notice" role="status" aria-live="polite"></p>
+      <div class="stack">
+        <section class="panel stack desk">
+          <div class="bar">
+            <span class="pill" id="file"></span><span class="mono" id="time"></span>
+          </div>
+          <div id="wave"></div>
+          <div class="bar">
+            <div class="row">
+              <button id="raw">▶ Original</button
+              ><button class="primary" id="preview">▶ Hear edit</button
+              ><button id="halt" disabled>Stop</button>
+            </div>
+            <small>Coral regions will be removed. Waveform shows the source.</small>
+          </div>
+        </section>
+        <div class="metrics" id="metrics"></div>
+        <div class="grid panels">
+          <section class="panel stack">
+            <h2>Detection</h2>
+            <div id="controls" class="stack">
+              <div>
+                <label for="threshold">Quiet below <output id="db"></output></label
+                ><input id="threshold" type="range" min="-70" max="-12" value="-38" />
+              </div>
+              <div>
+                <label for="min">Minimum pause <output id="ms"></output></label
+                ><input id="min" type="range" min="100" max="2500" step="50" value="500" />
+              </div>
+              <div>
+                <label for="pad">Keep each edge <output id="padding"></output></label
+                ><input id="pad" type="range" min="0" max="400" step="5" value="95" />
+              </div>
+            </div>
+            <small
+              >Changing detection resets manual choices. Listen to soft words and breaths before
+              applying cuts.</small
+            >
+          </section>
+          <section class="panel stack">
+            <div class="bar">
+              <h2>Proposed cuts</h2>
+              <button id="all">Restore all</button>
+            </div>
+            <div id="cueList"></div>
+            <button id="more">More pauses</button>
+          </section>
+          <section class="panel stack">
+            <h2>Export</h2>
+            <button class="primary" id="wav">Edited WAV</button
+            ><button id="csv">CSV edit list</button><button id="labels">Audacity labels</button
+            ><button id="ffmpeg">FFmpeg graph</button
+            ><small
+              >WAV includes 4 ms edge fades. CSV and FFmpeg use straight cuts. Source stays
+              unchanged.</small
+            >
+          </section>
+        </div>
+        <details class="panel">
+          <summary>Working with longer recordings</summary>
+          <p>
+            This tab decodes the entire file into memory. For longer recordings, use the Node CLI on
+            16-bit PCM WAV. The FFmpeg graph targets the first audio stream only and emits
+            <code>[outa]</code>. Instructions are in the README.
+          </p>
+        </details>
+      </div>
+    </main>
+    <footer>
+      <span>Pausecut · MIT · No telemetry</span>
+      <div class="row">
+        <a href="https://github.com/anlan666/pausecut-edl#readme" target="_blank" rel="noopener"
+          >Documentation</a
+        ><a href="https://github.com/anlan666/pausecut-edl/issues" target="_blank" rel="noopener"
+          >Report an issue</a
+        >
+      </div>
+    </footer>
+    <script src="core.js"></script>
+    <script src="app.js"></script>
+  </body>
+</html>

@@ -1,0 +1,27 @@
+{
+  "name": "@anlan666/pausecut-edl",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Find quiet stretches in speech, audition the cuts and export a WAV, edit list or FFmpeg filter graph. Local audio, adjustable thresholds.",
+  "license": "MIT",
+  "main": "docs/core.js",
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test"
+  },
+  "repository": "github:anlan666/pausecut-edl",
+  "keywords": [
+    "audio-editing",
+    "silence-removal",
+    "ffmpeg",
+    "web-audio",
+    "podcast",
+    "waveform",
+    "video-editing"
+  ],
+  "bin": {
+    "pausecut-edl": "cli.js"
+  }
+}
