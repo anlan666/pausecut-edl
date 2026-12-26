@@ -97,3 +97,9 @@ test('padding beyond available pause results in no cut', () => {
   const a = P.analyze([audio(100, -200, 100)], 1000)
   assert.deepEqual(P.detect(a, { min: 150, pad: 110 }), [])
 })
+test('CLI edit list fixture has identical times and CRLF separators', () => {
+  const { channels, rate } = P.sample()
+  const a = P.analyze(channels, rate)
+  const actual = P.csv(P.plan(a.length, rate, P.detect(a)))
+  assert.equal(actual, require('node:fs').readFileSync('examples/keep.csv', 'utf8'))
+})
